@@ -1,0 +1,228 @@
+:root {
+  --purple50: hsl(260, 100%, 95%);
+  --purple300: hsl(264, 82%, 80%);
+  --purple500: hsl(263, 55%, 52%);
+
+  --white: hsl(0, 0%, 100%);
+  --grey100: hsl(214, 17%, 92%);
+  --grey200: hsl(0, 0%, 81%);
+  --grey400: hsl(224, 10%, 45%);
+  --grey500: hsl(217, 19%, 35%);
+  --darkblue: hsl(219, 29%, 14%);
+  --black: hsl(0, 0%, 7%);
+
+  --card-shadow: 9px 18px 25px 2px rgba(25, 33, 46, 0.25);
+}
+
+* {
+  font-size: 13px;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Barlow Semi Condensed", sans-serif;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+}
+
+main {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  justify-content: center;
+  align-items: center;
+  margin: 17.538rem auto;
+}
+
+.grid {
+  display: grid;
+  grid-template: repeat(2, 1fr) / repeat(4, 1fr);
+  gap: 1.923rem 2.462rem;
+  max-width: 85.769rem;
+}
+
+.card {
+  background: var(--white);
+  box-shadow: var(--card-shadow);
+  position: relative;
+
+  border-radius: 0.615rem;
+  padding: 2.462rem;
+  z-index: 2;
+}
+
+.card.daniel {
+  background: var(--purple500);
+  grid-column: span 2;
+}
+
+.card.jonathan {
+  grid-column: 3;
+  background: var(--grey500);
+}
+
+.card.jeanette {
+  grid-row: 2;
+}
+
+.card.patrick {
+  grid-column: span 2;
+  grid-row: 2;
+  background: var(--darkblue);
+}
+
+.card.kira {
+  grid-column: 4;
+  grid-row: 1 / 3;
+}
+
+.quote {
+  position: absolute;
+  right: 4.538rem;
+  top: 0;
+  z-index: -1;
+}
+
+.card header {
+  display: flex;
+  align-items: center;
+  gap: 1.077rem;
+
+  margin-bottom: 1.154rem;
+}
+
+.img__background {
+  width: 2.462rem;
+  height: 2.462rem;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--purple50);
+}
+
+.card.daniel .img__background {
+  background: var(--purple300);
+}
+
+.card.patrick .img__background {
+  background: var(--purple500);
+}
+
+.img__background img {
+  width: 2.154rem;
+  height: 2.154rem;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.385rem;
+}
+
+.card__name,
+.card__title {
+  line-height: 100%;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.card.jeanette .card__name,
+.card.kira .card__name {
+  color: var(--grey500);
+}
+
+.card.jeanette .card__title,
+.card.kira .card__title {
+  color: var(--grey400);
+}
+
+.card__name {
+  font-size: 1rem;
+  color: var(--grey100);
+}
+
+.card__title {
+  font-size: 0.846rem;
+  color: var(--grey200);
+}
+
+.card__quote {
+  font-size: 1.538rem;
+  color: var(--grey100);
+  font-weight: 600;
+  margin-bottom: 3.154rem;
+}
+
+.card.jeanette .card__quote,
+.card.kira .card__quote {
+  color: var(--grey500);
+}
+
+.card.jeanette .card__description,
+.card.kira .card__description {
+  color: var(--grey400);
+}
+
+.card__description {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--grey200);
+}
+
+.hidden {
+  display: none;
+}
+
+@media screen and (max-width: 1165px) {
+  main {
+    box-sizing: border-box;
+    margin: 5.692rem 0;
+    padding: 0 2.692rem;
+  }
+
+  .grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2.538rem;
+  }
+
+  .card {
+    height: auto;
+  }
+
+  .card.daniel {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .card.jonathan {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .card.jeanette {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .card.patrick {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .card.kira {
+    grid-column: 1;
+    grid-row: 5;
+  }
+
+  .quote {
+    display: none;
+  }
+}
